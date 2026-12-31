@@ -24,6 +24,12 @@ export default {
     const cat = (d.cats || []).find((c) => c.name.toLowerCase() === n.toLowerCase());
     room(list(d, "recurring"), 100).push({ id: id(), name: n, catId: cat?.id || "", amount: v, day: dd, freq: a.yearly ? "y" : "m", month: Math.min(12, Math.max(1, Math.round(num(a.month)) || 1)), watch: true });
   },
+  editBill(d, a) {
+    const b = find(list(d, "recurring"), a.id);
+    if (a.n !== undefined) b.name = text(a.n, 60, "what it is");
+    if (a.v !== undefined) b.amount = money(a.v);
+    if (a.day !== undefined) { const dd = Math.round(num(a.day)); if (!(dd >= 1 && dd <= 31)) no("Which day of the month?"); b.day = dd; }
+  },
   dropBill(d, a) { drop(d, "recurring", a.id); },
   cut(d, a, today) {                                        // say you are letting a charge go, and have it watched
     const k = normMerchant(optional(a.key, 200)) || no("Which one?"), cuts = obj(d, "cuts");
@@ -100,6 +106,8 @@ export default {
   save(d, a) {                                              // put some in, or change what it is
     const g = find(list(d, "goals"), a.id);
     if (a.put !== undefined) { if (g.accountId) no("That goal tracks an account balance."); g.current = Math.max(0, cents(num(g.current) + plain(a.put))); }
+    if (a.n !== undefined) g.name = text(a.n, 60, "what it is for");
+    if (a.has !== undefined) { if (g.accountId) no("That goal tracks an account balance."); g.current = between(a.has, 0, 1e8); }
     if (a.v !== undefined) g.target = money(a.v, 1e8);
     if (a.monthly !== undefined) g.monthly = between(a.monthly, 0, 1e6);
     if (a.by !== undefined) g.deadline = a.by === "" ? "" : day(a.by);
@@ -115,9 +123,10 @@ export default {
   },
   account(d, a, today) {
     const x = find(list(d, "accounts"), a.id);
+    if (a.n !== undefined) x.name = text(a.n, 60, "a name");
     if (a.t !== undefined) { if (!KINDS.includes(a.t)) no("Pick an account type."); x.type = a.t; x.typeSet = true; if (DEBT.includes(a.t)) x.balance = Math.abs(num(x.balance)); }
     if (a.v !== undefined) { if (x.tellerId) no("That balance comes from your bank."); x.balance = between(a.v, 0, 1e9); if (DEBT.includes(x.type)) x.balanceOn = today; }
-    if (a.rate !== undefined) x.rate = a.rate === "" ? "" : between(a.rate, 0, 60);
+    if (a.rate !== undefined) { const r = a.rate === "" ? "" : plain(a.rate); if (r > 60 || r < 0) no("Interest is a number from 0 to 60."); x.rate = r; }
     if (a.pay !== undefined) x.minPay = a.pay === "" ? "" : between(a.pay, 0, 1e6);
     if (a.from !== undefined) x.principal = a.from === "" ? "" : between(a.from, 0, 1e8);
     if (a.start !== undefined) x.startDate = a.start === "" ? "" : day(a.start);

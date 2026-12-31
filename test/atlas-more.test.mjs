@@ -215,6 +215,18 @@ console.log("any month, and putting a payment right");
   const g = d.txns.filter((t) => t.catId === "groc").length; act(d, { type: "dropCat", id: "groc" }, T); eq("what was in it is waiting to be sorted, not lost", [d.txns.some((t) => t.catId === "groc"), g > 0], [false, true]);
 }
 
+console.log("changing a number where it stands");
+{
+  const d = person(T), bill = () => see(d).money.bills.rows.find((b) => b.id === "b2"), goal = () => savingView(d, T).rows.find((g) => g.id === "g9");
+  act(d, { type: "editBill", id: "b2", v: "$52.50", day: "14", n: "Phone plan" }, T); eq("a bill: amount, day and name", [bill().v, bill().day, bill().n], [52.5, 14, "Phone plan"]);
+  refuses("not on the 40th", () => act(d, { type: "editBill", id: "b2", day: "40" }, T)); refuses("nor for nothing", () => act(d, { type: "editBill", id: "b2", v: "" }, T)); refuses("nor one that isn't there", () => act(d, { type: "editBill", id: "zz", v: "5" }, T), 404);
+  d.goals.push({ id: "g9", name: "A boat", target: 900, current: 100, monthly: 0, deadline: "" });
+  act(d, { type: "save", id: "g9", v: "1000", has: "$250", monthly: "", by: "", n: "A small boat" }, T); eq("a goal: all of it at once", [goal().target, goal().has, goal().n], [1000, 250, "A small boat"]);
+  refuses("what is saved in an account is up to the account", () => act(d, { type: "save", id: "g1", has: "5" }, T));
+  refuses("nobody charges 900%", () => act(d, { type: "account", id: "car", rate: "900" }, T));
+  const chk = d.accounts.find((x) => x.id === "chk"), kind = chk.type; act(d, { type: "account", id: "chk", n: "Everyday" }, T); eq("the bank's account can have your name on it", [chk.name, chk.type, chk.typeSet, chk.balance], ["Everyday", kind, undefined, 1486.2]);
+}
+
 console.log("where the next dollar goes");
 {
   const d = person(T), O = (x = d) => orderView(shape(x), T);

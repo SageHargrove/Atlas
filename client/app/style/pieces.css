@@ -1293,46 +1293,111 @@ a.quiet {
 .held li:first-child {
   border-top: 0;
 }
+/* a dot, because a square next to a word looks like something to tick */
 .held li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 14px;
-  width: 13px;
-  height: 13px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
   background: var(--c, var(--bad));
-  border-radius: 3px;
+  border-radius: 50%;
 }
-.held .owed::before {
-  background: none;
-  clip-path: none;
-  border: 2px solid var(--bad);
-}
-.part .held h3,
-.held p {
+.part .held h3 {
   display: flex;
   justify-content: space-between;
   gap: 14px;
   margin: 0;
-}
-.part .held h3 {
+  padding-right: 32px;
   font: 660 16px/1.45 var(--font);
-}
-.held p {
-  font-size: 15px;
-  color: var(--soft);
 }
 .held b {
   font-variant-numeric: tabular-nums;
 }
-.held p b {
-  font-weight: 500;
+.held .owed h3 b {
+  color: var(--bad);
 }
-.held h3 small {
-  flex: 1;
-  font-weight: 400;
+/* a line you can open and change */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% + 16px);
+  min-height: 44px;
+  margin: 0 -8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-align: left;
   font-size: 15px;
   color: var(--soft);
+  transition: background 0.15s;
+}
+.line span {
+  flex: 1;
+  min-width: 0;
+}
+.line b {
+  font-weight: 560;
+  color: var(--ink);
+}
+.line small {
+  display: block;
+  font-size: 14px;
+}
+.pen {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.penned {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -13px;
+  border-radius: 8px;
+}
+.line[aria-expanded="true"] .pen,
+.penned[aria-expanded="true"] .pen {
+  stroke: var(--hue);
+}
+@media (hover: hover) {
+  .line:hover,
+  .penned:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .line:hover .pen,
+  .penned:hover .pen {
+    stroke: var(--ink);
+  }
+}
+.form.edit {
+  flex: 0 0 100%;
+  grid-column: 1/-1;
+  margin: 4px 0 12px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+.form.edit .note {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.form.edit .drop {
+  margin-left: auto;
+  color: var(--bad);
+}
+.held.terms li {
+  padding-left: 0;
+}
+.held.terms li::before {
+  display: none;
 }
 /* what came in and what went out again, a jar a month */
 .jars {

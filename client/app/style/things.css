@@ -95,39 +95,13 @@
 .axis .until.last {
   transform: translateX(-100%);
 }
-/* ---------- accounts, put right ---------- */
-.right {
-  margin-top: 14px;
-}
-.right li {
-  padding: 10px 0 2px;
-  border-top: 1px solid var(--line);
-}
-.right li > span {
-  font-weight: 640;
-}
-.right .limit {
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding: 0 0 8px;
-}
-.right select {
-  flex: 1 1 130px;
-  font-size: 15px;
-  border-bottom-width: 1px;
-}
-.right b {
-  color: var(--ink);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
 /* ---------- what is growing ---------- */
 .folio {
   margin-top: 10px;
 }
 .folio li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px auto;
+  grid-template-columns: minmax(0, 1fr) 96px auto auto;
   gap: 14px;
   align-items: center;
   min-height: 60px;

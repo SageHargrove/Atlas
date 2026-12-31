@@ -4,8 +4,8 @@
    and account names; a cache entry would leave financial data sitting in the
    browser's storage long after sign-out. Only the public app shell (hashed JS/CSS
    bundles and icons) is stored, so a stale cache can never show stale money. */
-const CACHE = "atlas-shell-v7";
-const SHELL = ["/", "/icon-192.png", "/apple-touch-icon.png"];
+const CACHE = "atlas-shell-v8";
+const SHELL = ["/", "/atlas-192.png", "/atlas-touch.png", "/atlas-tab.png"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map((u) => fetch(u).then((r) => (r.ok && !r.redirected ? c.put(u, r) : null))))).catch(() => {}));
@@ -66,8 +66,8 @@ self.addEventListener("push", (e) => {
   const title = d.title || "Atlas";
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || "",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    icon: "/atlas-192.png",
+    badge: "/atlas-192.png",
     /* same tag replaces rather than stacks, so ten "over budget" alerts never
        become ten rows in the shade */
     tag: d.tag || "atlas",

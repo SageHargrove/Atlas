@@ -213,6 +213,34 @@ export function field(id, x) {
   return html`<div class="field ${x.wide ? "wide" : ""}"><label for="${n}">${x.say}</label>${input}</div>`;
 }
 
+/* ---------- changing things ----------
+   One thing in a list can be open to change at a time. The row says so with a
+   pencil, and what can be changed about it opens right under it. */
+let editing = "";
+export const editingIs = (id) => editing === id;
+export const pen = html`<svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.6 3.9a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19 4 20Z"/><path d="m14.5 6 3.5 3.5"/></svg>`;
+export function change(c, id, at) {
+  const open = editing !== id;
+  editing = open ? id : "";
+  c.redraw({ focus: open ? `f-${id}-${at}` : `e-${id}` });
+  if (!open) return;
+  const e = document.getElementById(`f-${id}-${at}`);
+  if (e?.type === "text") e.select();
+  (e?.form || document.querySelector(`[data-k="${CSS.escape("e-" + id)}"]`))?.scrollIntoView({ block: "nearest" });
+}
+export function editor(c, { id, note, fields, make, drop, name }) {
+  const f = el`<form class="form edit" autocomplete="off">${note ? html`<p class="note">${note}</p>` : ""}${fields.map((x) => field(id, x))}<div class="two"><button class="go" type="submit">Save</button><button class="quiet" type="button" data-shut>Cancel</button>${drop ? html`<button class="quiet drop" type="button" aria-label="Remove ${name}">Remove</button>` : ""}</div></form>`, shut = () => { if (editing === id) editing = ""; };
+  f.querySelector("[data-shut]").addEventListener("click", () => change(c, id));
+  f.querySelector(".drop")?.addEventListener("click", () => c.do(drop, { kept: shut }));
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(fields.map((x) => [x.k, f.elements[x.k].value.trim()])), miss = fields.find((x) => x.need && !v[x.k]);
+    if (miss) return f.elements[miss.k].focus();
+    c.do(make(v), { kept: shut, focus: "e-" + id });
+  });
+  return f;
+}
+
 /* ---------- tidying ----------
    Lists stay clean until you ask to tidy them; then every row can go. */
 const tidying = new Set();

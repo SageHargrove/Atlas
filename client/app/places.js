@@ -1,7 +1,7 @@
 /* The pages there are, and where the sign for each one hangs in the picture on the
    front. There are two pictures of the same city: a tall one and a wide one. */
 export const ORDER = ["money", "career", "projects", "calendar"];
-export const art = (f) => (window.ART ? window.ART(f) : `/art/${f}?v=3`);
+export const art = (f) => (window.ART ? window.ART(f) : `/art/${f}?v=4`);
 /* the names the pictures go by */
 const FILE = { money: "finances", career: "career", projects: "projects", calendar: "calendar" };
 /* a sign is [left, top, width, height] */

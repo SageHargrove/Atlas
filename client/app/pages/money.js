@@ -1,5 +1,5 @@
 /* Finances. */
-import { el, html, svgs, all, top, usd, price, some, cap, and, scrub, count, press, pressed, adder, tidy, tidyButton, brief, long, plus, when, on, monthName, gap } from "../parts.js";
+import { el, html, svgs, all, top, usd, price, some, cap, and, scrub, count, press, pressed, adder, change, editor, editingIs, pen, brief, long, plus, when, on, monthName, gap } from "../parts.js";
 import { afford, priced } from "../afford.js";
 import { sync, today } from "../store.js";
 import { owing } from "./owing.js";
@@ -198,9 +198,9 @@ function wish(c, V, buy) {
 
 /* ---------- bills ---------- */
 export function billsTab(c) {
-  const b = c.v().money.bills, T = tidy("bills");
+  const b = c.v().money.bills;
   const p = el`<div>${top("Bills", b.rows.length ? usd(b.left) : "", b.rows.length ? (b.left ? "Due in the next 30 days." : "All paid.") : "No bills yet.")}
-    <ul class="ticks">${b.rows.map((x) => html`<li><button type="button" aria-pressed="${x.paid}" data-key="${x.key}" data-k="b-${x.key}"><i></i><span>${x.n}<small>${x.paid && x.seen ? "went out " + on(x.seen) : gap(x.on) < 0 ? "was due " + on(x.on) : when(x.on)}</small></span><b>${price(x.v)}</b></button>${T ? html`<button type="button" class="quiet drop" data-id="${x.id}" aria-label="Remove ${x.n}">Remove</button>` : ""}</li>`)}</ul>
+    <ul class="ticks">${b.rows.map((x) => html`<li><button type="button" aria-pressed="${x.paid}" data-key="${x.key}" data-k="b-${x.key}"><i></i><span>${x.n}<small>${x.paid && x.seen ? "went out " + on(x.seen) : gap(x.on) < 0 ? "was due " + on(x.on) : when(x.on)}</small></span><b>${price(x.v)}</b></button><button type="button" class="penned" data-id="${x.id}" data-k="e-bill-${x.id}" aria-expanded="${editingIs("bill-" + x.id)}" aria-label="Edit ${x.n}">${pen}</button></li>`)}</ul>
     <div class="tools"></div>
     ${b.drop.length ? html`<h3>Subscriptions</h3><ul class="ticks">${b.drop.map((x) => html`<li><button type="button" class="cut ${x.back ? "back" : ""}" aria-pressed="${!!x.cut}" data-key="${x.key}" data-k="c-${x.key}"><i></i><span>${x.n}<small>${x.back ? `charged you again ${on(x.back)}` : x.gone ? "cancelled" : x.cut ? "marked to cancel" : x.times > 1 ? `since ${monthName(x.first.slice(0, 7))}, ${usd(x.total)} so far` : "every month"}</small></span><b>${price(x.v)}<small>a month</small></b></button></li>`)}</ul><p class="lede keep" role="status"></p>` : ""}</div>`;
   const y = b.drop.filter((x) => x.cut && !x.back).reduce((s, x) => s + x.v * 12, 0), k = p.querySelector(".keep");
@@ -215,24 +215,41 @@ export function billsTab(c) {
     press(q, v);
     c.do({ type: "cut", key: x.key, n: x.n, v: x.v, cut: v });
   }));
-  all(p, ".drop").forEach((q) => q.addEventListener("click", () => c.do({ type: "dropBill", id: q.dataset.id })));
+  all(p, ".penned").forEach((q) => {
+    const x = b.rows.find((r) => r.id === q.dataset.id), id = "bill-" + x.id;
+    q.addEventListener("click", () => change(c, id, "v"));
+    if (editingIs(id)) q.after(editor(c, { id, name: x.n, fields: [{ k: "v", say: "Amount", v: String(x.v), mode: "decimal", need: 1 }, { k: "day", say: "Day of the month", v: String(x.day), mode: "numeric", need: 1 }, { k: "n", say: "Name", v: x.n, need: 1, max: 60 }], make: (v) => ({ type: "editBill", id: x.id, ...v }), drop: { type: "dropBill", id: x.id } }));
+  });
   const tools = p.querySelector(".tools");
   tools.append(adder(c, { id: "bill", say: "Add a bill", open: !b.rows.length, fields: [{ k: "n", say: "Name", hint: "Rent", need: 1, wide: 1 }, { k: "v", say: "Amount", hint: "$1,050", mode: "decimal", need: 1 }, { k: "day", say: "Day of the month", hint: "1", mode: "numeric", need: 1 }], make: (v) => ({ type: "addBill", ...v }) }));
-  if (b.rows.length) tools.append(tidyButton(c, "bills"));
   return p;
 }
 
 /* ---------- worth ---------- */
 /* furthest from being spent first, which is also how far away the hills are drawn */
 const LAYER = [["later", "Retirement"], ["things", "Property"], ["invested", "Invested"], ["cash", "Cash"]];
-/* one kind of money, and the accounts it is in. One account needs no list */
-const group = (cls, t, v, l) => html`<li class="${cls}"><h3>${t}${l.length === 1 ? html`<small>${l[0].n}</small>` : ""}<b>${usd(v)}</b></h3>${l.length > 1 ? l.map((a) => html`<p><span>${a.n}</span><b>${usd(a.v)}</b></p>`) : ""}</li>`;
+/* one kind of money, and the accounts it is in */
+const group = (cls, t, v, l) => html`<li class="${cls}"><h3>${t}<b>${usd(v)}</b></h3>${l.map((a) => html`<button type="button" class="line" data-id="${a.id}" data-k="e-acc-${a.id}" aria-expanded="${editingIs("acc-" + a.id)}"><span>${a.n}</span><b>${usd(a.v)}</b>${pen}</button>`)}</li>`;
+/* what can be put right about an account. A bank says what is in one, but not always
+   what it is, or what a loan costs */
+function account_(c, a, loan) {
+  const owe = DEBTS.includes(a.t);
+  return editor(c, { id: "acc-" + a.id, name: a.n, note: a.hand ? "" : `${usd(Math.abs(a.v))} comes from your bank.`,
+    fields: [...(a.hand ? [{ k: "v", say: owe ? "Balance owed" : "Balance", v: String(Math.abs(a.v)), mode: "decimal", need: 1 }] : []), ...(owe ? [{ k: "pay", say: "Monthly payment", hint: "$250", v: loan?.pay ? String(loan.pay) : "", mode: "decimal" }, { k: "rate", say: "Interest, % a year", hint: "4.9", v: loan?.rate ? String(loan.rate) : "", mode: "decimal" }] : []), { k: "n", say: "Name", v: a.n, need: 1, max: 60 }, { k: "t", say: "Type", options: KINDS, v: a.t }],
+    make: (v) => ({ type: "account", id: a.id, ...v, t: v.t === a.t ? undefined : v.t }), drop: a.hand ? { type: "dropAccount", id: a.id } : null });
+}
+const DEBTS = KINDS.slice(8).map(([k]) => k);
 export function worth(c) {
-  const T = tidy("accounts"), V = c.v().money, w = V.worth, A = V.accounts, P = w.points, n = P.length;
+  const V = c.v().money, w = V.worth, A = V.accounts, P = w.points, n = P.length;
   if (!w.total && !w.debts) return V.month.any ? el`<div>${top("Net worth")}<p class="lede">No balances yet.</p></div>` : null;
   const shade = Object.fromEntries(LAYER.filter(([k]) => w.by[k] > 0).map(([k], i) => [k, "h" + Math.max(0, 2 - i)])), now = `${w.debts ? "Assets minus debts" : "Total of your accounts"}${w.up && w.up.v ? `, ${w.up.v > 0 ? "up" : "down"} ${usd(Math.abs(w.up.v))} since ${monthName(w.up.m)}` : ""}.`;
   const p = el`<div>${top("Net worth", usd(w.total))}<p class="lede worthat"></p><div class="chart"></div>
-    ${T ? "" : html`<ul class="held">${LAYER.filter(([k]) => w.by[k] > 0).reverse().map(([k, t]) => group(shade[k], t, w.by[k], A.have.filter((a) => a.k === k)))}${A.owe.length ? group("owed", "Debt", -w.debts, A.owe.map((a) => ({ ...a, v: -a.v }))) : ""}</ul>`}</div>`;
+    <ul class="held">${LAYER.filter(([k]) => w.by[k] > 0).reverse().map(([k, t]) => group(shade[k], t, w.by[k], A.have.filter((a) => a.k === k)))}${A.owe.length ? group("owed", "Debt", -w.debts, A.owe.map((a) => ({ ...a, v: -a.v }))) : ""}</ul></div>`;
+  all(p, ".line").forEach((b) => {
+    const a = [...A.have, ...A.owe].find((x) => x.id === b.dataset.id), loan = V.loans.find((x) => x.id === a.id);
+    b.addEventListener("click", () => change(c, "acc-" + a.id, a.hand ? "v" : DEBTS.includes(a.t) ? "pay" : "n"));
+    if (editingIs("acc-" + a.id)) b.after(account_(c, a, loan));
+  });
   const big = p.querySelector(".top b"), say = p.querySelector(".worthat");
   say.textContent = now;
   if (n >= 3) {
@@ -259,20 +276,8 @@ export function worth(c) {
       say.textContent = i === n - 1 ? now : `in ${monthName(x.m)}${x.by ? ": " + and(LAYER.filter(([k]) => x.by[k] > 0).reverse().map(([k, t]) => `${usd(x.by[k])} ${t.toLowerCase()}`)) : ""}.`;
     }, n - 1);
   } else p.querySelector(".chart").replaceWith(el`<p class="note">Chart starts after a few months.</p>`);
-  if (T) p.append(putRight(c, [...A.have, ...A.owe]));
   const tools = el`<div class="tools"></div>`;
-  tools.append(adder(c, account), tidyButton(c, "accounts"));
+  tools.append(adder(c, account));
   p.append(tools, ...[owing(c)].filter(Boolean));
-  return p;
-}
-/* Every account, to put right. A bank says what is in one but not always what it
-   is, and one you keep yourself is yours to change. */
-function putRight(c, L) {
-  const p = el`<ul class="right">${L.map((a) => html`<li><span>${a.n}</span><form class="limit" data-id="${a.id}"><label class="sr" for="at-${a.id}">Account type</label><select id="at-${a.id}" name="t">${KINDS.map(([k, t]) => html`<option value="${k}" ${k === a.t ? html`selected` : ""}>${t}</option>`)}</select>${a.hand ? html`<label class="sr" for="av-${a.id}">Balance</label><input id="av-${a.id}" name="v" inputmode="decimal" value="${a.v}" maxlength="14"><button class="quiet" type="submit">Save</button><button class="quiet drop" type="button" aria-label="Remove ${a.n}">Remove</button>` : html`<b>${usd(a.v)}</b>`}</form></li>`)}</ul>`;
-  all(p, "form").forEach((f) => {
-    f.addEventListener("submit", (e) => { e.preventDefault(); c.do({ type: "account", id: f.dataset.id, v: f.elements.v.value }); });
-    f.elements.t.addEventListener("change", () => c.do({ type: "account", id: f.dataset.id, t: f.elements.t.value }));
-    f.querySelector(".drop")?.addEventListener("click", () => c.do({ type: "dropAccount", id: f.dataset.id }));
-  });
   return p;
 }

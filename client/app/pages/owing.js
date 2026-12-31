@@ -1,6 +1,6 @@
 /* What is owed, as a hill you walk down. Every loan is a layer of it, and the
    dearest one goes first. */
-import { el, html, svgs, adder, plus, slide, some, usd } from "../parts.js";
+import { all, change, editingIs, el, html, pen, svgs, adder, plus, slide, some, usd } from "../parts.js";
 import { clearAll } from "../../rules/loanMath.js";
 import { today } from "../store.js";
 
@@ -11,7 +11,9 @@ const time = (n) => (n < 12 ? some(n, "month") : n % 12 === 0 ? some(n / 12, "ye
 export function owing(c) {
   const V = c.v().money, L = V.loans.filter((x) => x.ends), ask = V.loans.filter((x) => x.ask), stuck = V.loans.filter((x) => x.pay > 0 && !x.ends);
   if (!L.length && !ask.length && !stuck.length) return "";
-  const p = el`<div class="owing"><h3>Loan payoff</h3></div>`;
+  /* what the sums below stand on, and a way to put it right */
+  const p = el`<div class="owing"><h3>Loan payoff</h3><ul class="held terms">${[...L, ...stuck].filter((x) => x.t !== "Credit card").map((x) => html`<li><button type="button" class="line" data-id="${x.id}"><span>${x.n}<small>${usd(x.pay)} a month at ${x.rate}%</small></span><b>${usd(x.bal)}</b>${pen}</button></li>`)}</ul></div>`;
+  all(p, ".line").forEach((b) => b.addEventListener("click", () => { const id = "acc-" + b.dataset.id; if (!editingIs(id)) change(c, id, L.concat(stuck).find((x) => x.id === b.dataset.id).hand ? "v" : "pay"); else document.getElementById(`f-${id}-pay`)?.focus(); }));
   if (L.length) {
     const D = L.map((x) => ({ bal: x.bal, rate: x.rate, pay: x.pay })), plain = clearAll(D), n = plain.months, W = 720, H = 120, most = plain.rows[0].reduce((s, x) => s + x, 0), X = (m) => (m / n) * W, Y = (v) => H - (v / most) * H;
     /* enough points to be smooth, not one for every month of a mortgage */
@@ -36,7 +38,5 @@ export function owing(c) {
   }
   for (const x of stuck) p.append(el`<p class="lede bad">${usd(x.pay)} a month doesn't cover the interest on ${x.n}.</p>`);
   for (const x of ask) p.append(adder(c, { id: "loan-" + x.id, say: `Add payment info for ${x.n}`, go: "Save", fields: [{ k: "pay", say: "Monthly payment", hint: "$250", v: x.hint || "", mode: "decimal", need: 1 }, { k: "rate", say: "Interest, % a year", hint: "4.9", mode: "decimal", need: 1 }], make: (v) => ({ type: "account", id: x.id, ...v }) }));
-  /* a loan is easy to get slightly wrong, so all of it can be put right here */
-  for (const x of [...L, ...stuck].filter((x) => x.t !== "Credit card")) p.append(adder(c, { id: "edit-" + x.id, say: `Edit ${x.n}`, go: "Save", fields: [...(x.hand ? [{ k: "v", say: "Balance now", v: String(x.bal), mode: "decimal", need: 1 }] : []), { k: "pay", say: "Monthly payment", v: String(x.pay), mode: "decimal", need: 1 }, { k: "rate", say: "Interest, % a year", v: String(x.rate), mode: "decimal", need: 1 }], make: (v) => ({ type: "account", id: x.id, ...v }) }));
   return p;
 }

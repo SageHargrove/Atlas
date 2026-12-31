@@ -1,5 +1,5 @@
 /* What is out there growing: every holding as its own small hill, six months wide. */
-import { el, html, all, adder, press, slide, some, tidy, tidyButton, top, usd, price } from "../parts.js";
+import { el, html, all, adder, change, editor, editingIs, pen, press, slide, some, tidy, tidyButton, top, usd, price } from "../parts.js";
 import { prices, today } from "../store.js";
 
 const share = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(3)));
@@ -17,7 +17,7 @@ export function growing(c) {
   const flows = V.flow.some((x) => x.in);
   if (!I.rows.length && !I.watch.length && !there && !flows) return null;
   const p = el`<div>${top("Investments", usd(there), I.rows.length ? "" : "Connect your brokerage or add holdings to see them here.")}
-    <ul class="folio">${I.rows.map((h) => html`<li data-s="${h.s}"><span><b>${h.s}</b><small>${share(h.n)} shares</small></span><i class="hill"></i><b class="worth">${h.cost ? html`<small>paid ${usd(h.cost)}</small>` : ""}</b>${T && !h.bank ? html`<button type="button" class="quiet drop" data-id="${h.id}" aria-label="Remove ${h.s}">Remove</button>` : ""}</li>`)}</ul>
+    <ul class="folio">${I.rows.map((h) => html`<li data-s="${h.s}"><span><b>${h.s}</b><small>${share(h.n)} shares</small></span><i class="hill"></i><b class="worth">${h.cost ? html`<small>paid ${usd(h.cost)}</small>` : ""}</b>${h.bank ? "" : html`<button type="button" class="penned" data-id="${h.id}" data-k="e-hold-${h.id}" aria-expanded="${editingIs("hold-" + h.id)}" aria-label="Edit ${h.s}">${pen}</button>`}</li>`)}</ul>
     ${I.watch.length ? html`<h3>Watchlist</h3><ul class="folio eye">${I.watch.map((s) => html`<li data-s="${s}"><span><b>${s}</b></span><i class="hill"></i><b class="worth"></b>${T ? html`<button type="button" class="quiet off" data-s="${s}" aria-label="Stop watching ${s}">Remove</button>` : ""}</li>`)}</ul>` : ""}<div class="tools"></div></div>`;
   const lede = p.querySelector(".lede") || p.querySelector(".top").parentNode.insertBefore(el`<p class="lede"></p>`, p.querySelector(".folio")), syms = [...I.rows.map((h) => h.s), ...I.watch];
   if (syms.length) prices(syms).then((P) => {
@@ -35,12 +35,16 @@ export function growing(c) {
       if (x.h?.closes?.length > 2) { const i = e.querySelector(".hill"); i.className = "hill" + (x.h.pct6m < 0 ? " fell" : ""); i.replaceChildren(...el`<i>${hill(x.h.closes)}</i>`.childNodes); i.title = `Six months: ${x.h.pct6m >= 0 ? "up" : "down"} ${Math.abs(x.h.pct6m)}%`; }
     }
   }, (e) => (lede.textContent = e.message));
-  all(p, ".drop").forEach((q) => q.addEventListener("click", () => c.do({ type: "dropHolding", id: q.dataset.id })));
+  all(p, ".penned").forEach((q) => {
+    const h = I.rows.find((r) => r.id === q.dataset.id), id = "hold-" + h.id;
+    q.addEventListener("click", () => change(c, id, "shares"));
+    if (editingIs(id)) q.after(editor(c, { id, name: h.s, fields: [{ k: "shares", say: "Shares", v: String(h.n), mode: "decimal", need: 1 }, { k: "cost", say: "Total cost", hint: "$3,000", v: h.cost ? String(h.cost) : "", mode: "decimal" }], make: (v) => ({ type: "addHolding", s: h.s, ...v }), drop: { type: "dropHolding", id: h.id } }));
+  });
   all(p, ".off").forEach((q) => q.addEventListener("click", () => c.do({ type: "watch", s: q.dataset.s, off: true })));
   p.querySelector(".tools").append(
     adder(c, { id: "holding", say: "Add a holding", fields: [{ k: "s", say: "Symbol", hint: "VTI", need: 1, max: 10 }, { k: "shares", say: "Shares", hint: "12.5", mode: "decimal", need: 1 }, { k: "cost", say: "Total cost", hint: "$3,000", mode: "decimal" }], make: (v) => ({ type: "addHolding", ...v }) }),
     adder(c, { id: "eye", say: "Add to watchlist", go: "Add", fields: [{ k: "s", say: "Symbol", hint: "NVDA", need: 1, max: 10 }], make: (v) => ({ type: "watch", ...v }) }),
-    tidyButton(c, "folio", I.rows.some((h) => !h.bank) || I.watch.length > 0));
+    tidyButton(c, "folio", I.watch.length > 0));
   if (flows) p.append(more(c));
   return p;
 }

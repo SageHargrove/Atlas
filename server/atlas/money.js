@@ -62,7 +62,7 @@ export function bills(d, today, days = 30) {
       const on = dayIn(m, r.day);
       if (on < from || on > to) continue;
       const key = r.id + "@" + on, told = (d.paid || {})[key], seen = told === undefined ? wentOut(d, r, on) : null;
-      const row = { key, id: r.id, n: billName(d, r), v: cents(r.amount), on, paid: told === undefined ? !!seen : !!told, seen };
+      const row = { key, id: r.id, n: billName(d, r), v: cents(r.amount), day: num(r.day), on, paid: told === undefined ? !!seen : !!told, seen };
       if (row.paid && on < today) continue;      // done with; the next one is the interesting one
       cur = row; break;
     }
