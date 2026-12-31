@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Atlas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Atlas: finances, career, projects and calendar in one place" />
+    <meta name="theme-color" content="#05060d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Atlas" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="preload" href="/art/city.webp?v=3" as="image" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 999/1000)" />
+    <link rel="preload" href="/art/wide.webp?v=3" as="image" type="image/webp" fetchpriority="high" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" href="/art/walker.webp?v=3" as="image" type="image/webp" />
+  </head>
+  <body class="boot at-home">
+    <main class="home" aria-label="Home">
+      <div class="skyline"></div>
+      <h1 class="word">Atlas</h1>
+    </main>
+    <section class="page" hidden>
+      <div class="scene" aria-hidden="true"></div>
+      <div class="inner">
+        <h1></h1>
+        <nav class="tabs"></nav>
+        <div class="roll" tabindex="-1">
+          <nav class="subs"></nav>
+          <div class="view" id="view"></div>
+        </div>
+      </div>
+    </section>
+    <a class="mark" href="#home" aria-label="Home"><i></i></a>
+    <div class="keys">
+      <button class="find" type="button" aria-label="Find or add anything" title="Find or add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.4" cy="10.4" r="6.6" /><path d="m15.4 15.4 5.6 5.6" /></svg></button>
+      <button class="setup-go" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h7m5 0h4M4 16.5h4m5 0h7" /><circle cx="13.5" cy="7.5" r="2.4" /><circle cx="10.5" cy="16.5" r="2.4" /></svg></button>
+    </div>
+    <p class="toast" role="status"></p>
+    <script type="module" src="./app/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+/* ---------- a big screen ----------
+   The tabs move up beside the title, and pages that can use the width do. */
+@media (min-width: 900px) {
+  :root { --side: 40px; --bar: 0px; --head: 116px; }
+  .word, .page h1 { left: 122px; }
+  .page h1 { font-size: 26px; }
+  .word { font-size: 28px; }
+  .mark { left: 32px; }
+  .keys { right: 30px; }
+  .tabs { left: 330px; right: 150px; top: calc(var(--top) + 36px); bottom: auto; height: 60px; padding: 0; gap: 8px; border: 0; background: none; align-items: center; }
+  .tabs a { flex: none; height: 60px; padding: 0 14px; font-size: 16px; }
+  .tabs i { top: auto; bottom: 6px; }
+  .tabs i::after { left: 14px; right: 14px; width: auto; margin: 0; border-radius: 3px; }
+  .roll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .part, .subs { max-width: 840px; margin: 0 auto; }
+  .part.wide, .subs.broad { max-width: 1360px; }
+  .subs { padding-top: 0; }
+  .toast { bottom: 24px; }
+  /* finances: the chart, and everything you have beside it */
+  .cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); gap: 0 56px; }
+  .cols .soon { grid-column: 1 / -1; }
+  .stock { margin: 12px 0 0; }
+  .ranges { padding: 12px 0 0; max-width: 420px; }
+  .yours-to { margin-top: 0; padding-top: 4px; border-top: 0; }
+  .soon .river { --h: 170px; }
+  /* career: the picture is the whole room, and the scroll hangs at the left of it */
+  [data-app="career"] .scene { inset: 0; height: 100%; margin: 0; background-position: 100% 0; -webkit-mask: none; mask: none; }
+  [data-app="career"] .roll { inset: calc(var(--top) + 112px) auto 0 40px; width: min(660px, 50vw); padding-top: 4px; scrollbar-width: none; }
+  [data-app="career"] .roll::before { display: none; }
+  [data-app="career"] .subs { padding: 0 14px 14px; }
+  [data-app="career"] .part { margin: 0 14px 34px; padding: 28px 28px 30px; max-width: none; background: #120709f2; }
+  /* projects: the list on the left, the one you picked on the right */
+  .ide { display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); gap: 0 40px; align-items: start; }
+  .ide.none { display: block; }
+  .file[aria-current="true"] strong { color: #fff; }
+  .file[aria-current="true"]::before { content: ""; position: absolute; left: -14px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--hue); }
+  .file { position: relative; }
+  .doc { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .doc > * { margin-left: 24px !important; margin-right: 24px !important; }
+  .doc .tab, .doc .lines { margin-left: 0 !important; margin-right: 0 !important; }
+  .doc .tools { margin-bottom: 22px; }
+  .lines { --side: 24px; }
+  .along .squares i { width: 13px; height: 13px; }
+  /* calendar: squares big enough to write in, and the day beside them */
+  .cal { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 40px; }
+  .cal .names, .grid { margin: 0; }
+  .cal .names { text-align: left; padding-left: 8px; }
+  .grid { border-width: 1px; border-radius: 12px; overflow: hidden; }
+  .grid button { height: max(92px, calc((100vh - 270px) / var(--weeks))); padding: 7px 7px 0; gap: 3px; text-align: left; }
+  .grid button > b { align-self: flex-start; }
+  .grid u { height: 21px; line-height: 21px; padding: 0 7px; font-size: 13px; }
+  .arrow:last-child { margin-right: -8px; }
+  .cal .b { padding-top: 38px; }
+  /* the box drops in the middle instead of taking the screen */
+  .seek { inset: 9vh auto auto 50%; width: min(680px, 80vw); height: auto; max-height: 78vh; margin-left: calc(min(680px, 80vw) / -2); padding: 14px 32px 0; border: 1px solid var(--line); border-radius: 16px; }
+  .seek::backdrop { background: #000a; }
+  .found { padding-bottom: 26px; }
+}
+@media (min-width: 900px) and (max-width: 1180px) {
+  .tabs { left: 290px; gap: 0; right: 130px; }
+  .tabs a { padding: 0 11px; }
+  .cal { grid-template-columns: minmax(0, 1fr) 270px; gap: 0 26px; }
+  .cols { gap: 0 36px; }
+}

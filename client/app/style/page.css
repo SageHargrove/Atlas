@@ -1,0 +1,29 @@
+/* What is around every page: its title, the tabs along the bottom, and the smaller
+   row of names under the title when a tab holds more than one thing. */
+.page { position: fixed; z-index: 4; inset: 0; overflow: hidden; background: var(--ground); }
+.inner { position: absolute; inset: 0; }
+.page h1 { position: absolute; z-index: 2; left: 98px; top: calc(var(--top) + 36px); height: 60px; display: flex; align-items: center; font-size: 22px; font-weight: 700; line-height: 1; }
+.roll { position: absolute; inset: calc(var(--top) + var(--head)) 0 calc(var(--bar) + var(--safe)); overflow: hidden auto; overscroll-behavior: contain; outline: 0; scrollbar-width: none; }
+.roll::-webkit-scrollbar { display: none; }
+.tabs { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: calc(var(--bar) + var(--safe)); padding: 0 10px calc(14px + var(--safe)); display: flex; background: var(--ground); border-top: 1px solid var(--line); }
+.tabs a { flex: 1 1 auto; min-width: 0; height: 58px; display: grid; place-items: center; padding: 0 4px; font-size: 15px; font-weight: 500; color: var(--soft); transition: color 0.2s; white-space: nowrap; }
+.tabs a[aria-current], .tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { font-weight: 600; }
+.tabs i { position: absolute; left: 0; top: -1px; height: 3px; transition: transform 0.3s var(--in), width 0.3s var(--in); }
+.tabs i::after { content: ""; position: absolute; left: 50%; width: 36px; height: 3px; margin-left: -18px; border-radius: 0 0 3px 3px; background: var(--hue); }
+.subs { position: relative; z-index: 1; display: flex; gap: 8px; padding: 2px var(--side) 12px; overflow-x: auto; scrollbar-width: none; }
+.subs::-webkit-scrollbar { display: none; }
+.subs a { flex: none; height: 40px; display: grid; place-items: center; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; color: var(--soft); background: var(--faint); transition: background 0.2s, color 0.2s; }
+.subs a[aria-current] { color: var(--on); background: var(--hue); font-weight: 600; }
+.view { outline: 0; }
+.part { padding: 4px var(--side) 40px; animation: part 0.3s ease-out; }
+@keyframes part { from { opacity: 0; transform: translateX(var(--from, 0)); } }
+.lit-up { animation: litup 2.2s ease-out; }
+@keyframes litup { 0%, 45% { background: color-mix(in srgb, var(--hue) 24%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--hue) 24%, transparent); } }
+.toast { position: fixed; z-index: 8; left: 50%; bottom: calc(var(--bar) + 14px + var(--safe)); transform: translate(-50%, 16px); width: max-content; max-width: calc(100% - 40px); padding: 11px 18px; border-radius: 10px; background: var(--ink); color: #0a0e16; font: 500 15px/1.35 Outfit, system-ui, sans-serif; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.3s var(--in); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* only while it can be seen, or it sits there unseen over whatever is under it */
+.toast.press.on { pointer-events: auto; cursor: pointer; }
+@media (max-width: 360px) { :root { --side: 18px; } .tabs a { font-size: 14px; padding: 0 2px; } }
+/* a phone on its side: the title gives its room back */
+@media (max-height: 480px) and (max-width: 899px) { :root { --head: 66px; --bar: 52px; } .mark { top: -2px; } .word, .page h1 { top: 2px; } .keys { top: 8px; } .tabs a { height: 46px; } .tabs { padding-bottom: 4px; } }

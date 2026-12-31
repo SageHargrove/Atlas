@@ -1,0 +1,37 @@
+/* The street, and the signs on it. */
+.home { position: fixed; inset: 0; overflow: hidden; background: #05060d; }
+.skyline { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; }
+.skyline img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+/* light adds to what is under it, the way light does */
+.neon { mix-blend-mode: plus-lighter; opacity: 0; }
+.skyline.on .neon { opacity: 1; }
+.skyline .neon.dead { display: none; }
+/* where the picture stops short of the window, its edges go dark */
+.skyline.short::after { content: ""; position: absolute; inset: -1px; pointer-events: none; box-shadow: inset 0 0 70px 34px #05060d; }
+.door { position: absolute; border-radius: 10px; transition: background 0.15s; }
+.door:focus-visible { outline-offset: 3px; }
+.door:active { background: #ffffff1a; }
+@media (hover: hover) { .door:hover { background: #ffffff0a; } }
+.boot .street { opacity: 0; }
+.street { transition: opacity 0.5s; }
+.word { position: absolute; left: 98px; top: calc(var(--top) + 36px); height: 60px; display: flex; align-items: center; font: 400 23px/1 Audiowide, Outfit, sans-serif; letter-spacing: 0.02em; color: #f3f8ff; text-shadow: 0 0 5px #7cc8ff, 0 0 16px #3f8cff, 0 0 34px #3f8cff; pointer-events: none; }
+/* him: always top left, always walking */
+.mark { position: fixed; z-index: 6; left: 10px; top: calc(var(--top) + 32px); width: 84px; height: 66px; border-radius: 10px; }
+.mark i { position: absolute; left: 6px; top: 1px; width: 70px; height: 62.7px; background: var(--walker) 0 0 / 1680px 62.7px no-repeat; animation: step 1.95s steps(24) infinite; }
+@keyframes step { to { background-position: -1680px 0; } }
+.at-home .mark { pointer-events: none; }
+.keys { position: fixed; z-index: 6; right: 12px; top: calc(var(--top) + 42px); display: flex; color: var(--soft); }
+.keys button { width: 46px; height: 48px; display: grid; place-items: center; border-radius: 10px; transition: color 0.15s; }
+.keys button:hover { color: var(--ink); }
+.keys svg { width: 23px; height: 23px; fill: none; stroke: currentcolor; stroke-width: 1.9; stroke-linecap: round; }
+.at-home .keys { color: #b9c6e6; }
+
+/* ---------- signing in ---------- */
+.locked .keys, .locked .skyline nav { display: none; }
+.locked .skyline { filter: brightness(0.55); transition: filter 0.5s; }
+.signin { position: absolute; left: 50%; top: 50%; width: min(360px, calc(100% - 40px)); max-height: calc(100% - 130px); overflow: auto; transform: translate(-50%, -42%); display: grid; gap: 14px; padding: 24px; background: #0a0e19; border: 1px solid #26324a; border-radius: 14px; }
+.signin .say { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.signin .err { color: var(--bad); }
+.signin .err:empty { display: none; }
+.signin .note { margin: 0; }
+.signin a { text-decoration: underline; text-underline-offset: 4px; }

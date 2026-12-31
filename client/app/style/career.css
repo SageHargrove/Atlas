@@ -1,0 +1,50 @@
+/* Career: old Japan under a red moon, and the jobs on a scroll hung in front of it. */
+[data-app="career"] .scene { position: absolute; inset: 0 0 auto; height: min(118vw, 460px); margin-top: -20px; background: var(--dusk) 50% 0 / cover no-repeat; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); overflow: hidden; }
+body:not([data-app="career"]) .scene { display: none; }
+.scene svg { position: absolute; top: -20px; animation: leaf 12s linear infinite; }
+@keyframes leaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 1; } 30% { transform: translate(-46px, 120px) rotate(150deg); } 55% { transform: translate(-64px, 220px) rotate(230deg); } 80% { transform: translate(-150px, 330px) rotate(420deg); opacity: 1; } to { transform: translate(-190px, 400px) rotate(520deg); opacity: 0; } }
+[data-app="career"] .roll { -webkit-mask: linear-gradient(transparent, #000 16px); mask: linear-gradient(transparent, #000 16px); }
+[data-app="career"] .roll::before { content: ""; display: block; height: 222px; }
+[data-app="career"] .subs { padding: 0 var(--side) 14px; }
+[data-app="career"] .subs a { background: #1a080b; border: 1px solid var(--line); font-weight: 700; }
+[data-app="career"] .subs a[aria-current] { background: #c8262c; border-color: #e2474c; color: #fff; }
+/* paper between two rods */
+[data-app="career"] .part { position: relative; margin: 0 26px 30px; padding: 24px 16px 26px; background: #120709; border: solid #4a1a1e; border-width: 0 1px; animation: unroll 0.55s cubic-bezier(0.3, 0.75, 0.2, 1); }
+[data-app="career"] .again .part { animation: none; }
+@keyframes unroll { from { clip-path: inset(-6px -16px 100% -16px); } to { clip-path: inset(-6px -16px -8px -16px); } }
+[data-app="career"] .part::before, [data-app="career"] .part::after { content: ""; position: absolute; z-index: 1; left: -13px; right: -13px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 4px 50%, #c7393d 0 4px, transparent 5px), radial-gradient(circle at calc(100% - 4px) 50%, #c7393d 0 4px, transparent 5px), linear-gradient(#7a1a1e, #3a0a0d 55%, #1d0406); box-shadow: 0 2px 8px #000a; }
+[data-app="career"] .part::before { top: -3px; }
+[data-app="career"] .part::after { bottom: -6px; }
+[data-app="career"] .page h1, [data-app="career"] h1 { font-weight: 800; }
+[data-app="career"] .top h2, [data-app="career"] .top b, [data-app="career"] .part h3 { font-weight: 800; }
+[data-app="career"] b, [data-app="career"] strong { font-weight: 700; }
+.jobs > li { position: relative; border-top: 1px solid var(--line); }
+.jobs > li:first-child { border-top: 0; }
+.job { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; width: 100%; min-height: 74px; padding: 9px 0; text-align: left; }
+.job span { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.job span small { display: block; font-size: 15px; font-weight: 500; color: var(--soft); }
+.job > b { max-width: 110px; font-size: 15px; text-align: right; color: var(--soft); }
+.job > b.late { color: var(--bad); }
+.job em { grid-column: 2 / -1; font-size: 15px; color: var(--soft); }
+/* a stamp, pressed in red */
+.seal { justify-self: center; position: relative; display: grid; place-items: center; min-width: 40px; height: 40px; border: 2px solid #a32a30; border-radius: 5px; font-size: 21px; font-weight: 800; line-height: 1; color: #ff8a8f; }
+.seal.s, .seal.full { background: #c8262c; border-color: #e2474c; color: #fff; box-shadow: inset 0 0 0 2px #c8262c, inset 0 0 0 3px #f3a4a6; }
+.seal.a { background: #6d171b; border-color: #a32a30; color: #ffd9da; }
+.seal.c, .seal.empty, .seal.old { border-color: #57262a; color: var(--soft); }
+.open-l > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.open-l > li > .more { grid-column: 1 / -1; }
+.open-l .pick { min-width: 74px; height: 40px; border-radius: 6px; border: 1px solid #7d2a2f; font-size: 15px; font-weight: 700; color: #ff9a9e; transition: background 0.15s; }
+.open-l .pick[aria-pressed="true"] { background: #c8262c; border-color: #e2474c; color: #fff; }
+.jobs .more > div { padding-left: 56px; }
+.jobs .more p { padding-bottom: 8px; color: var(--soft); }
+.nums { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.nums b { color: var(--ink); }
+.nums small { font-weight: 500; color: var(--soft); }
+.apply { position: sticky; bottom: 10px; display: none; margin-top: 16px; }
+.apply.on { display: block; }
+.apply .go { width: 100%; box-shadow: 0 6px 24px #000c; }
+.stage { display: flex; justify-content: space-between; align-items: baseline; }
+.stage small { font-size: 16px; color: var(--soft); }
+[data-app="career"] .go { background: #c8262c; color: #fff; }
+[data-app="career"] .go:disabled { background: #2a1013; color: var(--soft); }
+[data-app="career"] .picks [aria-pressed="true"] { background: #c8262c; color: #fff; }

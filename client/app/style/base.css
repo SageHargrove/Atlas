@@ -1,0 +1,99 @@
+/* Type, colors, and what every element starts from. Each page has its own letters
+   and its own colors, and everything else is drawn from those few names. */
+@font-face { font-family: Outfit; src: url(../type/outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Audiowide; src: url(../type/wide.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Chakra; src: url(../type/chakra400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Chakra; src: url(../type/chakra500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Chakra; src: url(../type/chakra600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Chakra; src: url(../type/chakra700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Mincho; src: url(../type/mincho500.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: Mincho; src: url(../type/mincho700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Mincho; src: url(../type/mincho800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: Mono; src: url(../type/mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --ground: #05060d;
+  --ink: #eef4ff;
+  --soft: #9fb1c6;
+  --line: #1b2433;
+  --hue: #7cc8ff;
+  --bad: #ff7d85;
+  /* letters on top of the accent */
+  --on: #04121f;
+  /* a box you type in, and a quiet fill */
+  --edge: #4b5d74;
+  --font: Outfit, system-ui, sans-serif;
+  --size: 17px;
+  --side: 24px;
+  --bar: 72px;
+  --head: 104px;
+  --safe: env(safe-area-inset-bottom, 0px);
+  --top: max(0px, calc(env(safe-area-inset-top, 0px) - 20px));
+  --in: cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+[data-app="money"] {
+  --ground: #080e0d;
+  --ink: #eff8f4;
+  --soft: #9db3ab;
+  --line: #1b2a26;
+  --hue: #5fe3a1;
+  --bad: #ff7d85;
+  --on: #06241a;
+  --edge: #4d665d;
+  --font: Chakra, system-ui, sans-serif;
+}
+[data-app="career"] {
+  --ground: #060304;
+  --ink: #f8f2f2;
+  --soft: #cdb3b3;
+  --line: #34161a;
+  --hue: #ff6167;
+  --bad: #ffa3a7;
+  --on: #240406;
+  --edge: #7d3b40;
+  --font: Mincho, Georgia, serif;
+}
+[data-app="projects"] {
+  --ground: #0c0a13;
+  --ink: #f2effb;
+  --soft: #aba5c5;
+  --line: #251f38;
+  --hue: #b48cff;
+  --bad: #ff8a92;
+  --on: #180a33;
+  --edge: #5c4d86;
+  --font: Mono, ui-monospace, monospace;
+  --size: 15px;
+}
+[data-app="calendar"] {
+  --ground: #070c13;
+  --ink: #eef5fc;
+  --soft: #9fb1c6;
+  --line: #1b2937;
+  --hue: #7cc8ff;
+  --bad: #ff7d85;
+  --on: #04203a;
+  --edge: #46607a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #05060d; }
+body {
+  --faint: color-mix(in srgb, var(--ink) 9%, var(--ground));
+  color: var(--ink);
+  font: 400 var(--size)/1.35 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+b, strong { font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button, a { cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+i, em, u, s { font-style: normal; text-decoration: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+.view.again * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,143 @@
+/* ---------- find or add anything ---------- */
+.seek {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--top) + 12px) var(--side) 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--ground);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.seek::backdrop {
+  background: none;
+}
+.seek[open] {
+  animation: rise 0.28s var(--in);
+}
+.ask-bar {
+  position: sticky;
+  top: calc(-12px - var(--top));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: calc(-12px - var(--top));
+  padding: calc(12px + var(--top)) 0 10px;
+  background: linear-gradient(180deg, var(--ground) 86%, transparent);
+}
+.ask-bar input:not([type="range"], [type="checkbox"]) {
+  height: 54px;
+  font: 600 25px/1 var(--font);
+  border-color: var(--soft);
+}
+.ask-bar .quiet {
+  flex: none;
+}
+.hintline {
+  max-width: 52ch;
+  margin: 10px 0 18px;
+  color: var(--soft);
+}
+.hintline b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.found {
+  padding-bottom: 60px;
+}
+.found h3 {
+  font: 600 20px/1.15 var(--font);
+  margin: 20px 0 6px;
+}
+.atlas-map section {
+  padding: 14px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.atlas-map h3 {
+  margin: 0;
+  font-size: 25px;
+  color: var(--hue);
+}
+.atlas-map p {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2px -9px 0;
+}
+.atlas-map p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 9px;
+  font-weight: 560;
+}
+.hits button,
+.offers button {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 0;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.hits button > small {
+  font-size: 13px;
+  color: var(--soft);
+}
+.hits span small,
+.hits b small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--soft);
+}
+.hits b {
+  text-align: right;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.offers button {
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+.offers b {
+  font-weight: 660;
+  color: var(--hue);
+}
+.sum {
+  font: 600 44px/1 var(--font);
+  color: var(--hue);
+  margin: 8px 0 10px;
+}
+.sum small {
+  font: 430 15px var(--font);
+  color: var(--soft);
+  margin-left: 12px;
+}
+.hits button:hover span,
+.offers button:hover span,
+.atlas-map a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--hue);
+  text-underline-offset: 5px;
+}
+/* when something was found, keeping the words is the lesser thought */
+.or {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 26px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.or .quiet {
+  font-size: 14px;
+}

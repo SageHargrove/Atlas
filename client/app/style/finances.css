@@ -1,0 +1,37 @@
+/* Finances: a trading screen. Green on black, figures that line up. */
+[data-app="money"] .view { font-variant-numeric: tabular-nums; }
+[data-app="money"] .top h2:not(:only-child) { font-size: 17px; font-weight: 400; color: var(--soft); }
+[data-app="money"] .top { display: block; }
+[data-app="money"] .top b { display: block; font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
+.bank span { display: block; color: var(--soft); }
+.bank b { display: block; font-size: 48px; line-height: 1.1; letter-spacing: -0.03em; }
+.bank small { display: block; min-height: 23px; font-size: 17px; color: var(--soft); }
+small.up, .up { color: var(--hue) !important; }
+.stock { margin: 12px calc(var(--side) * -1) 0; }
+.tape { touch-action: pan-y; cursor: crosshair; outline-offset: -4px; }
+.tape svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tape .rule { stroke: var(--line); stroke-width: 1; fill: none; }
+.tape .under { fill: var(--hue); opacity: 0.1; }
+.tape .ln { stroke-width: 2.5; stroke-dasharray: 1; animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.tape.again .ln { animation: none; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.tape .pin { stroke: var(--soft); stroke-width: 1; }
+.tape .bead { fill: var(--hue); stroke: var(--ground); stroke-width: 2.5; }
+.ranges { display: flex; gap: 6px; padding: 8px 18px 0; }
+.ranges button { flex: 1; height: 44px; border-radius: 10px; font-size: 15px; font-weight: 600; color: var(--soft); transition: background 0.2s; }
+.ranges [aria-pressed="true"] { background: var(--hue); color: var(--on); }
+.yours-to { margin-top: 16px; padding: 16px 0 10px; border-top: 1px solid var(--line); }
+.yours-to > p { display: flex; align-items: baseline; gap: 8px; }
+.yours-to > p b { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; }
+.yours-to > p span { color: var(--soft); }
+.yours-to .wish { margin-top: 12px; }
+.wish input:not([type="range"], [type="checkbox"]) { height: 48px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 10px; }
+.accts li { border-top: 1px solid var(--line); }
+.accts a { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(84px, auto); align-items: center; gap: 12px; min-height: 60px; padding: 6px 0; }
+.accts span { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.accts small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); }
+.accts small.bad { color: var(--bad); }
+.accts b { text-align: right; font-weight: 500; }
+.spark { fill: none; stroke: var(--hue); stroke-width: 1.8; stroke-linejoin: round; }
+.spark.down { stroke: var(--bad); }
+.soon h3 { margin-top: 28px; }

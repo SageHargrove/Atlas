@@ -1,0 +1,46 @@
+/* Calendar: a wall calendar at night. */
+.turn { display: flex; align-items: center; padding-bottom: 4px; }
+.turn h2 { flex: 1; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.turn h2 span { font-weight: 400; color: var(--soft); }
+.turn .quiet { margin-right: 8px; }
+.arrow { width: 44px; height: 44px; display: grid; place-items: center; color: var(--hue); border-radius: 10px; }
+.arrow:last-child { margin-right: -14px; }
+.cal .names { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 calc(var(--side) * -1); padding-bottom: 6px; text-align: center; font-size: 14px; color: var(--soft); }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin: 0 calc(var(--side) * -1); background: var(--line); border: solid var(--line); border-width: 1px 0; touch-action: pan-y; }
+.grid.on { animation: turn-on 0.28s ease-out !important; }
+.grid.back { animation: turn-back 0.28s ease-out !important; }
+@keyframes turn-on { from { transform: translateX(60px); opacity: 0; } }
+@keyframes turn-back { from { transform: translateX(-60px); opacity: 0; } }
+.grid button { min-width: 0; height: 82px; padding: 4px 2px 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; background: var(--ground); transition: background 0.2s; }
+.grid button > b { align-self: center; min-width: 24px; height: 24px; border-radius: 12px; line-height: 24px; text-align: center; font-size: 15px; font-weight: 400; }
+.grid .other > b { color: #61738a; }
+.grid .today > b { background: var(--hue); color: var(--on); font-weight: 600; }
+.grid [aria-pressed="true"] { background: #14202e; }
+.grid u { height: 16px; padding: 0 3px; border-radius: 4px; overflow: hidden; white-space: nowrap; line-height: 16px; font-size: 11px; font-weight: 500; text-align: left; background: var(--c); color: var(--t); }
+.grid .other u { opacity: 0.55; }
+.grid .more-of { background: none; color: var(--soft); }
+.plan { --c: #7cc8ff; --t: #04203a; }
+.class { --c: #25405c; --t: #ffffff; }
+.due { --c: #ff6b73; --t: #2b0307; }
+.bday { --c: #b48cff; --t: #180a33; }
+.money { --c: #17402f; --t: #b8f3d5; }
+.grid .money.past { --c: #13221d; --t: #7fa896; }
+.day h3 { margin: 18px 0 6px !important; }
+.day .plans li, .day .none { border-top: 1px solid var(--line); }
+.day .none { padding: 14px 0; }
+.klass, .trip { padding: 16px 0 6px; border-top: 1px solid var(--line); }
+.top + .klass, .top + .trip { border-top: 0; padding-top: 6px; }
+.part .klass h3, .part .trip h3 { margin: 0 0 2px; }
+.trip .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.trip h3 small { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--soft); }
+.trip .head > b { flex: none; color: var(--hue); }
+.klass .rows { margin-top: 8px; }
+.bdays li { border-top: 1px solid var(--line); }
+.who { display: grid; grid-template-columns: 54px minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 8px 0; text-align: left; }
+.who time { font-size: 14px; color: var(--soft); }
+.who time b { display: block; font-size: 22px; line-height: 1.1; color: var(--ink); }
+.who span { font-weight: 500; }
+.who small { display: block; min-height: 0; font-size: 15px; font-weight: 400; color: var(--soft); }
+.who > b { max-width: 150px; font-weight: 500; text-align: right; color: #c9adff; }
+.got .who > b { color: #5fe3a1; }
+.bdays .edit { padding-bottom: 18px; }
